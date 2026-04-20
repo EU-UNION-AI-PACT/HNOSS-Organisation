@@ -1,0 +1,54 @@
+# ============================================================
+# HCOS — Docker Compose // CYBER_STACK
+# ------------------------------------------------------------
+# Starts Bun Glitch-Gateway + Laravel Shadow-Nexus + Frontend.
+# kdb+ is NOT included (commercial license required) — the Bun
+# middleware runs in KDB_STUB mode with in-memory fake data.
+# ============================================================
+version: "3.9"
+
+services:
+  bun-gateway:
+    build: ./middleware/bun
+    container_name: hcos-bun-gateway
+    environment:
+      BUN_PORT: ${BUN_PORT:-3000}
+      JWT_SECRET: ${JWT_SECRET:-change_me_cyber_secret_please}
+      KDB_HOST: ${KDB_HOST:-q-core}
+      KDB_PORT: ${KDB_PORT:-5000}
+      KDB_STUB: ${KDB_STUB:-1}
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  laravel-nexus:
+    build: ./middleware/laravel
+    container_name: hcos-laravel-nexus
+    environment:
+      APP_NAME: ${APP_NAME:-HCOS}
+      APP_ENV: ${APP_ENV:-local}
+      APP_KEY: ${APP_KEY:-}
+      APP_DEBUG: ${APP_DEBUG:-true}
+      APP_URL: ${APP_URL:-http://localhost:8000}
+      HCOS_KDB_HOST: ${HCOS_KDB_HOST:-http://bun-gateway:3000}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - bun-gateway
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: hcos-frontend
+    environment:
+      VITE_API_URL: http://localhost:3000
+      VITE_WS_URL: ws://localhost:3000/ws
+    ports:
+      - "5173:5173"
+    depends_on:
+      - bun-gateway
+    restart: unless-stopped
+
+networks:
+  default:
+    name: hcos-aether-matrix

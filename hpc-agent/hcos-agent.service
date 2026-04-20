@@ -1,0 +1,15 @@
+[Unit]
+Description=HCOS HPC Resource Agent // Digital_Spion
+After=network.target
+
+[Service]
+User=ubuntu
+ExecStart=/opt/hcos/agent.sh
+Restart=always
+RestartSec=10
+Environment=HCOS_API_URL=http://192.168.1.100:3000
+Environment=HCOS_REGION=NEO_BERLIN
+Environment=HCOS_INTERVAL=2
+
+[Install]
+WantedBy=multi-user.target

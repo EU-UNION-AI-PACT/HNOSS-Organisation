@@ -1,0 +1,16 @@
+{
+  "name": "@hcos/etl",
+  "version": "1.0.0",
+  "description": "HCOS ETL Pipeline — Aether_Harvest (Wunsch-Export an Partner)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun run src/etl.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/bun": "^1.1.14",
+    "typescript": "^5.6.3"
+  }
+}

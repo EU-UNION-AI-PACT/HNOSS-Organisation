@@ -1,0 +1,13 @@
+[Unit]
+Description=HCOS Q-Core Database // Quantum-Core Daemon
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/hcos/q-core
+ExecStart=/opt/kdb/q/l64/q init.q -p 5000 -u users.txt
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
