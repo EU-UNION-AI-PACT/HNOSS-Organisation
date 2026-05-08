@@ -89,3 +89,36 @@ export async function submitWish(payload: {
   if (!res.ok) throw new Error(`Wunsch-Übertragung fehlgeschlagen: ${res.status}`);
   return res.json();
 }
+
+export async function translateText(payload: {
+  text: string;
+  region?: string;
+  to?: string;
+  from?: string;
+}): Promise<{ original: string; translated: string; target_lang: string }> {
+  const res = await fetch(`${API_URL}/api/translate`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...authHeaders() },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error(`Translate-Fehler: ${res.status}`);
+  return (await res.json()) as {
+    original: string;
+    translated: string;
+    target_lang: string;
+  };
+}
+
+export async function activatePeace(payload: {
+  user_id: string;
+  resonance?: string;
+  duration_ms?: number;
+}): Promise<{ activated: boolean }> {
+  const res = await fetch(`${API_URL}/api/peace`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...authHeaders() },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error(`Peace-Protocol Fehler: ${res.status}`);
+  return (await res.json()) as { activated: boolean };
+}

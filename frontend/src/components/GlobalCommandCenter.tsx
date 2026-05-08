@@ -188,7 +188,7 @@ const GlobalCommandCenter: React.FC = () => {
           <div className="mb-3 text-sm uppercase tracking-widest opacity-70">
             Harmony Protocol Activator
           </div>
-          <PeaceButton />
+          <PeaceButton userId={username} />
         </div>
       </section>
 

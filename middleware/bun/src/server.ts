@@ -16,6 +16,12 @@ import {
 } from "./handlers/cluster.ts";
 import { handleAgentReport } from "./handlers/agent.ts";
 import { handleWishList, handleWishSubmit } from "./handlers/wish.ts";
+import { handleTranslate } from "./handlers/translate.ts";
+import {
+  handlePeaceLog,
+  makePeaceHandler,
+  type PeaceWave,
+} from "./handlers/peace.ts";
 import { getClusterSummary, listNodes } from "./services/kdb.ts";
 
 interface WsData {
@@ -29,6 +35,13 @@ const corsHeaders: Record<string, string> = {
 };
 
 const activeConnections = new Map<string, ServerWebSocket<WsData>>();
+
+function broadcast(event: { type: string; data: PeaceWave }): void {
+  const payload = JSON.stringify(event);
+  for (const ws of activeConnections.values()) ws.send(payload);
+}
+
+const handlePeaceTrigger = makePeaceHandler(broadcast);
 
 const server = Bun.serve<WsData, never>({
   port: PORT,
@@ -121,6 +134,15 @@ const server = Bun.serve<WsData, never>({
     }
     if (url.pathname === "/api/wishes" && method === "POST") {
       return handleWishSubmit(req, corsHeaders);
+    }
+    if (url.pathname === "/api/translate" && method === "POST") {
+      return handleTranslate(req, corsHeaders);
+    }
+    if (url.pathname === "/api/peace" && method === "POST") {
+      return handlePeaceTrigger(req, corsHeaders);
+    }
+    if (url.pathname === "/api/peace" && method === "GET") {
+      return handlePeaceLog(req, corsHeaders);
     }
 
     return new Response("Not Found // Data Void", {

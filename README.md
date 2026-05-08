@@ -78,6 +78,22 @@ lokale UI-Entwicklung.
 
 Alle Secrets **niemals** einchecken — `.env` ist in `.gitignore`.
 
+## API-Endpoints (Bun Glitch-Gateway, Port 3000)
+
+| Methode | Pfad                       | Auth   | Beschreibung                              |
+| ------- | -------------------------- | ------ | ----------------------------------------- |
+| GET     | `/health`                  | —      | Health + Stub-Mode-Status                 |
+| POST    | `/auth/login`              | —      | JWT-Forge (`{username, password}`)        |
+| POST    | `/agent/report`            | —      | HPC-Agent Pulse (CPU/GPU/RAM/Storage)     |
+| GET     | `/api/cluster/status`      | Bearer | Cluster-Summary + alle Nodes              |
+| POST    | `/api/cluster/integrate`   | Bearer | Node manuell registrieren                 |
+| GET     | `/api/wishes`              | Bearer | Wunsch-Archiv listen                      |
+| POST    | `/api/wishes`              | Bearer | Wunsch + Kultur-Mapping einreichen        |
+| POST    | `/api/translate`           | Bearer | Cyber_Lingua-Bridge (Text + Region/Lang)  |
+| POST    | `/api/peace`               | Bearer | Universal Peace Protocol triggern         |
+| GET     | `/api/peace`               | Bearer | Peace-Wave Log                            |
+| WS      | `/ws?token=<jwt>`          | JWT-QS | Aether-Stream (Cluster-Updates, Peace)    |
+
 ## Dokumentation
 
 - [Masterwerk-PDF](docs/HCOS_MASTERWERK_HNOSS.pdf) — Vollständige Vision.

@@ -71,6 +71,23 @@ wish_archive:([] time:`timestamp$();
   partner_org:`sym$());
 
 / ------------------------------------------------------------
+/ 7. Peace Log — Aether-Wave Manifestationen
+/ ------------------------------------------------------------
+peace_log:([] time:`timestamp$();
+  triggered_by:`sym$();
+  resonance:`sym$();             / archetype kdb_vector
+  duration_ms:`long$());
+
+/ ------------------------------------------------------------
+/ 8. Translations Cache — Cyber_Lingua_Bridge
+/ ------------------------------------------------------------
+translations_cache:([hash:`sym$()]
+  source_text:`sym$();
+  target_lang:`sym$();
+  translated_text:`sym$();
+  cached_at:`timestamp$());
+
+/ ------------------------------------------------------------
 / Hilfs-Views // GLITCH_QUERIES
 / ------------------------------------------------------------
 .hcos.clusterSummary:{[]
@@ -85,6 +102,10 @@ wish_archive:([] time:`timestamp$();
 .hcos.recentFailedLogins:{[]
   select from login_attempts
   where time > .z.p - 00:10:00, status=`access_denied };
+
+.hcos.peaceWavesLastHour:{[]
+  select from peace_log
+  where time > .z.p - 01:00:00 };
 
 / ------------------------------------------------------------
 / HTTP Handler (Standard kdb+ .z.ph) — optional JSON Bridge
