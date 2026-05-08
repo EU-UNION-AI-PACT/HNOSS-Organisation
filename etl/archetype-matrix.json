@@ -1,0 +1,122 @@
+{
+  "_meta": {
+    "description": "Globale Archetypen-Matrix — kulturelle Resonanz-Vektoren, die in der kdb+ hpc_cluster Tabelle als culture_tag gespeichert werden und das Routing beeinflussen (Angel_Protection).",
+    "version": "1.0"
+  },
+  "archetypes": [
+    {
+      "region": "Fernost (Asien)",
+      "representatives": "Kaiser & Bodhisattvas",
+      "function": "Disziplin & Mitgefühl",
+      "resonance": "KI-Ethik-Optimierung",
+      "kdb_vector": "confucian_weight"
+    },
+    {
+      "region": "Afrika",
+      "representatives": "Königinnen (Amina) & Ahnen",
+      "function": "Gemeinschaft & Ursprung",
+      "resonance": "Dezentrale Netzwerk-Struktur",
+      "kdb_vector": "ubuntu_factor"
+    },
+    {
+      "region": "Amerika (Indigen)",
+      "representatives": "Häuptlinge & Schamanen",
+      "function": "Natur-Balance & Vision",
+      "resonance": "Geodätische Resonanz",
+      "kdb_vector": "earth_harmony"
+    },
+    {
+      "region": "Orient",
+      "representatives": "Sultane & Gelehrte",
+      "function": "Mathematik & Astronomie",
+      "resonance": "kdb+-Algorithmus-Präzision",
+      "kdb_vector": "algebra_precision"
+    },
+    {
+      "region": "Ozeanien",
+      "representatives": "Navigatoren & Geister",
+      "function": "Pfadfindung & Weite",
+      "resonance": "Seekabel-Routing",
+      "kdb_vector": "wayfinding_index"
+    },
+    {
+      "region": "Sumerer // Mesopotamien",
+      "representatives": "Gilgamesch // Enlil",
+      "function": "Erste Schrift & Archivierung",
+      "resonance": "kdb+ Meta-Data-Struktur",
+      "kdb_vector": "archive_depth"
+    },
+    {
+      "region": "Phönizier",
+      "representatives": "Seefahrer // Entdecker",
+      "function": "Globaler Handel & Transit",
+      "resonance": "Seekabel-Optimierung",
+      "kdb_vector": "trade_route_weight"
+    },
+    {
+      "region": "Azteken",
+      "representatives": "Quetzalcoatl // Sonnenkrieger",
+      "function": "Kalendarische Präzision",
+      "resonance": "NASA-Timestamp & Scheduling",
+      "kdb_vector": "solar_precision"
+    },
+    {
+      "region": "Polynesier",
+      "representatives": "Mau Piailug // Navigatoren",
+      "function": "Wegfindung ohne Kompass",
+      "resonance": "Autonomes KI-Routing",
+      "kdb_vector": "star_navigation"
+    },
+    {
+      "region": "Nordische Sagas",
+      "representatives": "Valkyrien // Skalden",
+      "function": "Schutz der Gefallenen",
+      "resonance": "Angel Protection",
+      "kdb_vector": "valhalla_guard"
+    },
+    {
+      "region": "Alt-Ägypten",
+      "representatives": "Pharaonen // Isis & Osiris",
+      "function": "Architektur & Ewigkeit",
+      "resonance": "Datenbank-Struktur",
+      "kdb_vector": "eternal_structure"
+    },
+    {
+      "region": "Griechisch-Römisch",
+      "representatives": "Olympier // Heroen",
+      "function": "Logik & Demokratie",
+      "resonance": "Ranking-System",
+      "kdb_vector": "logos_weight"
+    },
+    {
+      "region": "Indus-Kultur",
+      "representatives": "Weise der Veden",
+      "function": "Fluss & Meditation",
+      "resonance": "Daten-Stream-Flow",
+      "kdb_vector": "dharma_flow"
+    },
+    {
+      "region": "Aborigines",
+      "representatives": "Älteste der Traumzeit",
+      "function": "Deep-Memory & Songlines",
+      "resonance": "Langzeit-Archivierung",
+      "kdb_vector": "dreamtime_depth"
+    },
+    {
+      "region": "Präkolumbianisch",
+      "representatives": "Inka-Sonnenkönige // Maya-Priester",
+      "function": "Astronomische Präzision",
+      "resonance": "NASA-Sync",
+      "kdb_vector": "inca_solar_sync"
+    }
+  ],
+  "protection_map": {
+    "EU_DE": "valhalla_guard",
+    "AS_CN": "dragon_ancestor_node",
+    "AF_KE": "ubuntu_factor",
+    "NA_US": "liberty_cipher",
+    "SA_BR": "amazonia_spirit",
+    "OC_AU": "aboriginal_ancestor_node",
+    "_default": "universal_angel_cipher"
+  }
+}

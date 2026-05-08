@@ -1,0 +1,5 @@
+# kdb+ user:password file (format: user:hashedpw)
+# Generate via:  q)-33!("password";-33)
+# Copy to `users.txt` (gitignored) for production.
+admin:CHANGE_ME_HASH
+operator:CHANGE_ME_HASH

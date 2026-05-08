@@ -1,0 +1,59 @@
+## HCOS global .gitignore
+
+# Env + Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+users.txt
+
+# Node / Bun / PNPM
+node_modules/
+.pnpm-store/
+.bun/
+bun.lockb
+dist/
+build/
+.vite/
+.cache/
+coverage/
+*.tsbuildinfo
+
+# PHP / Laravel
+middleware/laravel/vendor/
+middleware/laravel/storage/*.key
+middleware/laravel/storage/logs/
+middleware/laravel/storage/framework/cache/
+middleware/laravel/storage/framework/sessions/
+middleware/laravel/storage/framework/views/
+middleware/laravel/bootstrap/cache/
+
+# kdb+ runtime
+q-core/runtime/
+*.q.log
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE
+.idea/
+.vscode/
+!.vscode/extensions.json
+
+# Logs & tmp
+*.log
+logs/
+tmp/
+
+# Docker
+.docker/
+
+# Python (ETL optional)
+__pycache__/
+*.pyc
+.venv/
